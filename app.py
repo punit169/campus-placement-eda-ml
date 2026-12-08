@@ -91,7 +91,17 @@ def build_feature_vector(inputs, bundle):
 df = load_dataset()
 bundle = load_or_train_bundle(df)
 
-st.title("🎓 Engineering Graduate Placement & Salary Explorer")
+st.markdown(
+    """
+    <style>
+    .block-container { padding-top: 2.2rem; padding-bottom: 1.5rem; }
+    [data-testid="stMetricValue"] { font-size: 1.65rem; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.title("🎓 Placement & Salary Explorer")
 st.caption("AMEO 2015 Empirical Benchmark (N = 2,998 Graduates across 1,173 Colleges) | IT 462 Exploratory Data Analysis")
 
 # Sidebar candidate profile inputs
@@ -170,8 +180,8 @@ tab1, tab2 = st.tabs(["🎯 Live Placement Predictor", "📊 Cohort Analytics & 
 with tab1:
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Top-Quartile Odds", f"{prob_high * 100:.1f}%", help=f"Probability of Salary >= INR {q75_cut:,.0f}")
-    c2.metric("Predicted Placement Tier", "High Package (>= Q3)" if prob_high >= 0.45 else "Standard Package")
-    c3.metric("Estimated Median CTC", f"INR {est_med:,.0f}")
+    c2.metric("Placement Tier", "High Tier" if prob_high >= 0.45 else "Standard")
+    c3.metric("Est. Median CTC", f"INR {est_med:,.0f}")
     c4.metric("Peer IQR Band", f"{est_p25/1e5:.1f}L – {est_p75/1e5:.1f}L")
 
     col_left, col_right = st.columns(2)
@@ -180,15 +190,31 @@ with tab1:
         fig_hist = px.histogram(
             hist_df, x="Salary", nbins=40, color="CollegeTier_Label",
             barmode="overlay", opacity=0.65,
-            title="Candidate Position vs. National Starting Salary Distribution (<= 12 LPA)",
-            labels={"Salary": "Annual CTC (INR)"}, template="plotly_white",
+            title="Salary Distribution vs. Peer Median (<= 12 LPA)",
+            labels={"Salary": "Annual CTC (INR)", "CollegeTier_Label": "Tier"},
         )
-        fig_hist.add_vline(x=est_med, line_dash="dash", line_color="crimson", annotation_text=f"Peer Median: {est_med/1e5:.2f}L")
-        fig_hist.add_vline(x=q75_cut, line_dash="dot", line_color="darkgreen", annotation_text=f"Top Quartile: {q75_cut/1e5:.2f}L")
+        peer_pos = "top left" if est_med <= q75_cut else "top right"
+        q3_pos = "top right" if est_med <= q75_cut else "top left"
+        fig_hist.add_vline(
+            x=est_med, line_dash="dash", line_color="#ff4b4b",
+            annotation_text=f"Peer: {est_med/1e5:.2f}L", annotation_position=peer_pos,
+        )
+        fig_hist.add_vline(
+            x=q75_cut, line_dash="dot", line_color="#00c853",
+            annotation_text=f"Q3: {q75_cut/1e5:.2f}L", annotation_position=q3_pos,
+        )
+        fig_hist.update_layout(
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+            margin=dict(l=20, r=20, t=70, b=40),
+            height=420,
+        )
         st.plotly_chart(fig_hist, use_container_width=True)
 
     with col_right:
         radar_cols = ["collegeGPA", "10percentage", "12percentage", "Quant", "Logical", "English", "ComputerProgramming"]
+        radar_labels = ["GPA", "10th %", "12th %", "Quant", "Logical", "English", "Coding"]
         means = df[radar_cols].mean()
         stds = df[radar_cols].std()
         cand_vals = pd.Series([college_gpa, perc_10, perc_12, quant, logical, english, coding], index=radar_cols)
@@ -196,12 +222,19 @@ with tab1:
         high_z = ((df[df["placed_tier"] == 1][radar_cols].mean() - means) / stds).tolist()
 
         fig_radar = go.Figure()
-        fig_radar.add_trace(go.Scatterpolar(r=cand_z + cand_z[:1], theta=radar_cols + radar_cols[:1], fill="toself", name="Candidate Profile"))
-        fig_radar.add_trace(go.Scatterpolar(r=high_z + high_z[:1], theta=radar_cols + radar_cols[:1], fill="toself", name="Top-Quartile Average"))
+        fig_radar.add_trace(go.Scatterpolar(r=cand_z + cand_z[:1], theta=radar_labels + radar_labels[:1], fill="toself", name="Candidate"))
+        fig_radar.add_trace(go.Scatterpolar(r=high_z + high_z[:1], theta=radar_labels + radar_labels[:1], fill="toself", name="Top-Quartile Avg"))
         fig_radar.update_layout(
-            polar=dict(radialaxis=dict(visible=True, range=[-2, 2])),
-            title="Standardized Profile vs. Top-Quartile Graduates (Z-Scores)",
-            template="plotly_white",
+            polar=dict(
+                bgcolor="rgba(0,0,0,0)",
+                radialaxis=dict(visible=True, range=[-2, 2], gridcolor="rgba(128,128,128,0.3)"),
+                angularaxis=dict(gridcolor="rgba(128,128,128,0.3)"),
+            ),
+            paper_bgcolor="rgba(0,0,0,0)",
+            title="Profile Comparison (Standardized Z-Scores)",
+            legend=dict(orientation="h", yanchor="top", y=-0.12, xanchor="center", x=0.5),
+            margin=dict(l=55, r=55, t=60, b=65),
+            height=420,
         )
         st.plotly_chart(fig_radar, use_container_width=True)
 
@@ -213,8 +246,14 @@ with tab2:
             sample_df[sample_df["Salary"] <= 1_500_000],
             x="Quant", y="Salary", color="CollegeTier_Label", size="collegeGPA",
             hover_data=["English", "Logical", "GraduationYear"],
-            title="AMCAT Quantitative Score vs. Starting CTC by Institutional Tier",
-            template="plotly_white",
+            title="Quant Score vs. Starting CTC by Institutional Tier",
+            labels={"CollegeTier_Label": "Tier"},
+        )
+        fig_scat.update_layout(
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+            margin=dict(l=20, r=20, t=70, b=40),
         )
         st.plotly_chart(fig_scat, use_container_width=True)
 
@@ -225,6 +264,11 @@ with tab2:
             cohort_agg, x="GraduationYear", y=["mean", "median"], markers=True,
             title="Longitudinal Batch Cohort Salary Trend (2010–2015)",
             labels={"value": "Annual Salary (INR)", "variable": "Statistic"},
-            template="plotly_white",
+        )
+        fig_line.update_layout(
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+            margin=dict(l=20, r=20, t=70, b=40),
         )
         st.plotly_chart(fig_line, use_container_width=True)
