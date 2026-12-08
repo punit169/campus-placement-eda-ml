@@ -16,6 +16,7 @@ scikit-learn>=1.3.0
 # Automated EDA & Profiling (Syllabus Module 9)
 sweetviz>=2.3.0
 
-# Model Persistence & Utilities
+# Model Persistence, Interactive App & Utilities
 joblib>=1.3.0
 openpyxl>=3.1.0
+streamlit>=1.35.0

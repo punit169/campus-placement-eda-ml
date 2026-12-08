@@ -56,7 +56,7 @@ Every single topic and keyword from Appendix - I of the official IT462 syllabus 
 | :--- | :--- | :--- | :--- | :--- |
 | **Dhruven** | **Stage 1 & 2A** | **Modules 1, 2, 4, 5, 6, 7** | Data foundations & taxonomy; Measurement scales classification; Data cleaning & sentinel value handling (`-1`); Missingness diagnostics (**MCAR, MAR, MNAR** with `missingno`); Comprehensive descriptive summaries (**Mean, Median, Mode, Variance, Std Dev, IQR, MAD, CV, Five-Number Summary, Skewness, Kurtosis**); Univariate distributions (**Histograms, KDE Density Plots, Boxplots, Violin Plots, Bar Charts**); Export `ameo_cleaned.csv`. | [`notebooks/01_dhruven_cleaning_univariate.ipynb`](notebooks/01_dhruven_cleaning_univariate.ipynb) |
 | **Prit** | **Stage 2B** | **Modules 4, 7, 8** | Ingest `ameo_cleaned.csv`; Bivariate visualizations (**Scatter Plots, Grouped Box/Violin Plots**); Covariance Matrix (`df.cov()`); Correlation analysis (**Pearson vs Spearman comparison, Correlation Matrix & Heatmaps**); Contingency tables (**Crosstabs with marginals & heatmaps**); Multicollinearity diagnostics using **VIF (Variance Inflation Factor)**; Regression modeling (**Simple & Multiple Linear Regression for Salary, Goodness of Fit $R^2$, Adj $R^2$, RMSE, Residual Diagnostics**); Feature engineering & encoding; Export `ameo_encoded.csv`. | [`notebooks/02_prit_transformation_bivariate.ipynb`](notebooks/02_prit_transformation_bivariate.ipynb) |
-| **Punit** | **Stage 3 & 4** | **Modules 1, 3, 9 & Final ML** | Ingest `ameo_encoded.csv`; Data collection & sampling analysis (**Census vs Sample, Sampling Bias, Empirical comparison of SRS vs Stratified vs Cluster Sampling, Design of Experiments**); **Time Series EDA & Cohort Trend Detection (2010–2015 cohorts, 2-year rolling moving averages, degree duration lag)**; **PCA Dimensionality Reduction (Scree Plot, 2D Biplot / Loadings)**; **Sweetviz Automated Profiling Report**; **Plotly Multi-Panel Interactive Dashboard**; **Tableau / PowerBI CSV Export**; Supervised classification benchmark (Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, ROC curves, Confusion Matrices, Gini Feature Importance); Executive Synthesis & PO alignment. | [`notebooks/03_punit_model_building.ipynb`](notebooks/03_punit_model_building.ipynb) |
+| **Punit** | **Stage 3 & 4** | **Modules 1, 3, 9 & Final ML** | Ingest `ameo_encoded.csv`; Data collection & sampling analysis (**SRS vs Stratified vs Cluster Sampling, Design of Experiments**); **Time Series EDA & Cohort Trend Detection (2010–2015, Rolling Averages, ADF Stationarity Test)**; **Classical Tukey EDA (Ladder of Powers & Box-Cox, Dual Outlier Fences, Median Polish)**; **Formal Inferential Hypothesis Testing (Welch $t$, Mann-Whitney $U$, Kruskal-Wallis, ANOVA + Tukey HSD, $\chi^2$)**; **PCA & Unsupervised K-Means Archetypes**; **Plotly Interactive Dashboard & Streamlit App (`app.py`)**; Supervised ML Benchmark ($F_1, F_2$, ROC-AUC) & **Explainable AI (Permutation Importance, Partial Dependence, Misclassification Audit)**. | [`notebooks/03_punit_model_building.ipynb`](notebooks/03_punit_model_building.ipynb) |
 
 ---
 
@@ -76,6 +76,7 @@ campus-placement-eda-ml/
 │   ├── 02_prit_transformation_bivariate.ipynb   # Stage 2B (Prit)
 │   └── 03_punit_model_building.ipynb            # Stage 3 & 4 (Punit)
 ├── models/                                  # Exported trained models (.joblib / .pkl)
+├── app.py                                   # Interactive Streamlit Placement Explorer
 ├── .gitignore
 ├── README.md
 └── requirements.txt
@@ -101,5 +102,10 @@ print(f"Loaded: {df.shape[0]:,} rows x {df.shape[1]} columns")
 
 ### 3. Execution Sequence for Team
 1. **Dhruven** opens `notebooks/01_dhruven_cleaning_univariate.ipynb`, completes Stages 1 & 2A, and exports `data/processed/ameo_cleaned.csv`.
-2. **Prit** opens `notebooks/02_prit_transformation_bivariate.ipynb`, ingests `ameo_cleaned.csv`, completes Stage 2B, and exports `data/processed/ameo_encoded.csv`.
-3. **Punit** opens `notebooks/03_punit_model_building.ipynb`, ingests `ameo_encoded.csv`, conducts Sampling Analysis, Time Series Cohort Trends, PCA, Sweetviz & Plotly dashboards, and executes the Supervised ML pipeline.
+2. **Prit** opens `notebooks/02_prit_transformation_bivariate.ipynb`, completes Stage 2B, and exports `data/processed/ameo_encoded.csv`.
+3. **Punit** opens `notebooks/03_punit_model_building.ipynb`, ingests `ameo_encoded.csv`, conducts Sampling Analysis, Time Series Cohort Trends, Classical Tukey EDA, Inferential Hypothesis Testing, PCA, K-Means Archetypes, Plotly dashboards, Supervised ML benchmarking, and Explainable AI.
+
+### 4. Launch Interactive Placement Explorer
+```bash
+streamlit run app.py
+```
