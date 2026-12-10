@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Placement &amp; Salary Explorer | IT 462 Group M18</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <p class="eyebrow">DA-IICT &middot; IT 462 Exploratory Data Analysis &middot; Group M18</p>
+        <h1>Engineering Placement &amp; Salary Explorer</h1>
+        <p class="subtitle">AMEO 2015 Empirical Benchmark (N = 2,998 Graduates across 1,173 Colleges) &middot; L2 Logistic Regression (ROC-AUC 0.770)</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="repo-link" href="https://github.com/punit169/campus-placement-eda-ml" target="_blank" rel="noopener noreferrer">
+          GitHub Repo &nearr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Candidate profile inputs">
+      <div class="sidebar-header">
+        <h2>Candidate Profile</h2>
+        <div class="presets" role="group" aria-label="Quick demo presets">
+          <button type="button" class="preset-btn" data-preset="default">Default</button>
+          <button type="button" class="preset-btn" data-preset="elite">Tech Specialist</button>
+          <button type="button" class="preset-btn" data-preset="under">Low Aptitude</button>
+        </div>
+      </div>
+
+      <form id="profile-form" onsubmit="return false;">
+        <div class="control-group">
+          <div class="control-head">
+            <label for="collegeGPA">College GPA (%)</label>
+            <output id="out-collegeGPA" for="collegeGPA">74.0%</output>
+          </div>
+          <input id="collegeGPA" type="range" min="50" max="100" step="0.5" value="74.0" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-head">
+            <label for="perc10">10th Percentage (%)</label>
+            <output id="out-perc10" for="perc10">80.0%</output>
+          </div>
+          <input id="perc10" type="range" min="45" max="99" step="0.5" value="80.0" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-head">
+            <label for="perc12">12th Percentage (%)</label>
+            <output id="out-perc12" for="perc12">76.0%</output>
+          </div>
+          <input id="perc12" type="range" min="45" max="99" step="0.5" value="76.0" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-head">
+            <label for="quant">AMCAT Quant Score</label>
+            <output id="out-quant" for="quant">560</output>
+          </div>
+          <input id="quant" type="range" min="150" max="900" step="10" value="560" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-head">
+            <label for="logical">AMCAT Logical Score</label>
+            <output id="out-logical" for="logical">530</output>
+          </div>
+          <input id="logical" type="range" min="200" max="800" step="10" value="530" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-head">
+            <label for="english">AMCAT English Score</label>
+            <output id="out-english" for="english">520</output>
+          </div>
+          <input id="english" type="range" min="200" max="875" step="10" value="520" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-head">
+            <label for="coding">Computer Programming</label>
+            <output id="out-coding" for="coding">480</output>
+          </div>
+          <input id="coding" type="range" min="100" max="800" step="10" value="480" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-head">
+            <label for="domain">Domain Module Score (0–1)</label>
+            <output id="out-domain" for="domain">0.65</output>
+          </div>
+          <input id="domain" type="range" min="0.05" max="1.00" step="0.02" value="0.65" />
+        </div>
+
+        <div class="select-grid">
+          <div class="control-group">
+            <label for="tier">College Tier</label>
+            <select id="tier">
+              <option value="1">Tier 1</option>
+              <option value="2" selected>Tier 2</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="cityTier">City Tier</label>
+            <select id="cityTier">
+              <option value="1" selected>Metro (1)</option>
+              <option value="0">Non-Metro (0)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="branch">Specialization</label>
+            <select id="branch">
+              <option value="CS" selected>CS / IT</option>
+              <option value="ECE">ECE / Telecom</option>
+              <option value="EE">Electrical</option>
+              <option value="ME">Mechanical</option>
+              <option value="CE">Civil / Other</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="degree">Degree Level</label>
+            <select id="degree">
+              <option value="UG" selected>B.Tech / B.E.</option>
+              <option value="PG">M.Tech / MCA / MSc</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="gender">Gender</label>
+            <select id="gender">
+              <option value="1" selected>Male</option>
+              <option value="0">Female</option>
+            </select>
+          </div>
+        </div>
+
+        <details class="personality-box">
+          <summary>Big-Five Personality Traits (Z-Scores)</summary>
+          <div class="personality-inner">
+            <div class="control-group">
+              <div class="control-head"><label for="consc">Conscientiousness</label><output id="out-consc">0.0</output></div>
+              <input id="consc" type="range" min="-3" max="3" step="0.1" value="0.0" />
+            </div>
+            <div class="control-group">
+              <div class="control-head"><label for="agree">Agreeableness</label><output id="out-agree">0.0</output></div>
+              <input id="agree" type="range" min="-3" max="3" step="0.1" value="0.0" />
+            </div>
+            <div class="control-group">
+              <div class="control-head"><label for="extra">Extraversion</label><output id="out-extra">0.0</output></div>
+              <input id="extra" type="range" min="-3" max="3" step="0.1" value="0.0" />
+            </div>
+            <div class="control-group">
+              <div class="control-head"><label for="neuro">Neuroticism</label><output id="out-neuro">0.0</output></div>
+              <input id="neuro" type="range" min="-3" max="3" step="0.1" value="0.0" />
+            </div>
+            <div class="control-group">
+              <div class="control-head"><label for="openn">Openness</label><output id="out-openn">0.0</output></div>
+              <input id="openn" type="range" min="-3" max="3" step="0.1" value="0.0" />
+            </div>
+          </div>
+        </details>
+      </form>
+    </aside>
+
+    <main class="main-panel">
+      <nav class="tabs" role="tablist" aria-label="Explorer sections">
+        <button id="tab-btn-pred" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-pred">
+          Live Placement Predictor
+        </button>
+        <button id="tab-btn-cohort" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-cohort">
+          Cohort Analytics &amp; Benchmarks
+        </button>
+      </nav>
+
+      <section id="panel-pred" role="tabpanel" aria-labelledby="tab-btn-pred">
+        <div class="kpi-grid" aria-live="polite">
+          <article class="kpi-card">
+            <span class="kpi-label">Top-Quartile Odds (&ge; 3.70L)</span>
+            <strong id="kpi-odds" class="kpi-val accent-blue">—</strong>
+            <span class="kpi-sub">L2 Logistic Probability</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Predicted Placement Tier</span>
+            <strong id="kpi-tier" class="kpi-val">—</strong>
+            <span class="kpi-sub">Threshold: 45% Odds</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Est. Median CTC</span>
+            <strong id="kpi-med" class="kpi-val">—</strong>
+            <span class="kpi-sub">Nearest-50 Empirical Peers</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Peer IQR Band (25th–75th)</span>
+            <strong id="kpi-iqr" class="kpi-val">—</strong>
+            <span class="kpi-sub">Comparable Graduate Range</span>
+          </article>
+        </div>
+
+        <div class="charts-grid">
+          <article class="card">
+            <div class="card-head">
+              <h3>Starting Salary Distribution vs. Peer Median</h3>
+              <div class="legend-inline">
+                <span class="dot t1"></span>Tier 1
+                <span class="dot t2"></span>Tier 2
+                <span class="line-key peer"></span>Peer Median
+                <span class="line-key q3"></span>Q3 (3.70L)
+              </div>
+            </div>
+            <div id="hist-wrap" class="svg-wrap"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>Standardized Profile vs. Top-Quartile Avg</h3>
+              <div class="legend-inline">
+                <span class="dot t1"></span>Candidate
+                <span class="dot q3avg"></span>Top-Quartile Avg
+              </div>
+            </div>
+            <div id="radar-wrap" class="svg-wrap"></div>
+          </article>
+        </div>
+
+        <article class="card drivers-card">
+          <div class="card-head">
+            <h3>Live Log-Odds Contribution Breakdown (Relative to Cohort Median)</h3>
+            <span class="muted-note">How current inputs shift Q3 probability</span>
+          </div>
+          <div id="drivers-wrap"></div>
+        </article>
+      </section>
+
+      <section id="panel-cohort" role="tabpanel" aria-labelledby="tab-btn-cohort" hidden>
+        <div class="charts-grid">
+          <article class="card">
+            <div class="card-head">
+              <h3>Quant Score vs. Starting CTC (400 Sampled Graduates)</h3>
+              <div class="legend-inline">
+                <span class="dot t1"></span>Tier 1
+                <span class="dot t2"></span>Tier 2
+              </div>
+            </div>
+            <div id="scatter-wrap" class="svg-wrap"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>Batch Cohort Salary Trend (2010–2015)</h3>
+              <div class="legend-inline">
+                <span class="dot t1"></span>Mean CTC
+                <span class="dot q3avg"></span>Median CTC
+              </div>
+            </div>
+            <div id="cohort-wrap" class="svg-wrap"></div>
+          </article>
+        </div>
+
+        <div class="charts-grid">
+          <article class="card">
+            <div class="card-head">
+              <h3>4-Model Classification Benchmark (Holdout N = 600)</h3>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Accuracy</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1</th>
+                    <th>ROC-AUC</th>
+                  </tr>
+                </thead>
+                <tbody id="bench-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>Permutation Importance (Test ROC-AUC Drop)</h3>
+            </div>
+            <div id="perm-wrap" class="svg-wrap"></div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>IT 462 Exploratory Data Analysis &middot; Group M18: Punit Shah, Prit Monpara, Dhruven Gohel &middot; Guided by Dr. Gopinath Panda</span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="tooltip" class="tooltip" role="status" hidden></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
