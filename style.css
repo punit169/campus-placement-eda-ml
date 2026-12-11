@@ -335,11 +335,46 @@ select {
   pointer-events: none;
   background: var(--navy);
   color: #fff;
-  padding: 0.35rem 0.6rem;
+  padding: 0.42rem 0.68rem;
   border-radius: 6px;
   font-size: 0.78rem;
+  line-height: 1.38;
+  max-width: 270px;
   z-index: 100;
   box-shadow: 0 4px 12px rgba(13, 43, 69, 0.25);
+}
+
+.label-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--blue-soft);
+  background: var(--ice);
+  color: var(--blue);
+  font-family: Georgia, serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1;
+  cursor: help;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.info-btn:hover,
+.info-btn:focus-visible {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+  outline: none;
 }
 
 @media (max-width: 1040px) {

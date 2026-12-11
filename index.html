@@ -60,7 +60,7 @@
 
         <div class="control-group">
           <div class="control-head">
-            <label for="quant">AMCAT Quant Score</label>
+            <span class="label-info"><label for="quant">AMCAT Quant Score</label><button type="button" class="info-btn" aria-label="About AMCAT Quant Score" data-info="Numerical problem-solving, algebra, probability, and data interpretation (150–900; cohort median 515). Strongest cognitive predictor of starting CTC.">i</button></span>
             <output id="out-quant" for="quant">560</output>
           </div>
           <input id="quant" type="range" min="150" max="900" step="1" value="560" />
@@ -68,7 +68,7 @@
 
         <div class="control-group">
           <div class="control-head">
-            <label for="logical">AMCAT Logical Score</label>
+            <span class="label-info"><label for="logical">AMCAT Logical Score</label><button type="button" class="info-btn" aria-label="About AMCAT Logical Score" data-info="Deductive & inductive reasoning, pattern recognition, and analytical puzzles (200–800; cohort median 505).">i</button></span>
             <output id="out-logical" for="logical">530</output>
           </div>
           <input id="logical" type="range" min="200" max="800" step="1" value="530" />
@@ -76,7 +76,7 @@
 
         <div class="control-group">
           <div class="control-head">
-            <label for="english">AMCAT English Score</label>
+            <span class="label-info"><label for="english">AMCAT English Score</label><button type="button" class="info-btn" aria-label="About AMCAT English Score" data-info="Reading comprehension, grammar, vocabulary, and workplace communication fluency (200–875; cohort median 500).">i</button></span>
             <output id="out-english" for="english">520</output>
           </div>
           <input id="english" type="range" min="200" max="875" step="1" value="520" />
@@ -84,7 +84,7 @@
 
         <div class="control-group">
           <div class="control-head">
-            <label for="coding">Computer Programming</label>
+            <span class="label-info"><label for="coding">Computer Programming</label><button type="button" class="info-btn" aria-label="About Computer Programming Score" data-info="Algorithmic logic, data structures, debugging, and coding fluency on AMCAT (100–800; cohort median 445).">i</button></span>
             <output id="out-coding" for="coding">480</output>
           </div>
           <input id="coding" type="range" min="100" max="800" step="1" value="480" />
@@ -92,7 +92,7 @@
 
         <div class="control-group">
           <div class="control-head">
-            <label for="domain">Domain Module Score (0–1)</label>
+            <span class="label-info"><label for="domain">Domain Module Score (0–1)</label><button type="button" class="info-btn" aria-label="About Domain Module Score" data-info="Normalized percentile (0.05–1.00) measuring core branch-specific engineering knowledge (CS, ECE, Mechanical, etc.; cohort median 0.62).">i</button></span>
             <output id="out-domain" for="domain">0.65</output>
           </div>
           <input id="domain" type="range" min="0.05" max="1.00" step="0.02" value="0.65" />
@@ -147,23 +147,23 @@
           <summary>Big-Five Personality Traits (Z-Scores)</summary>
           <div class="personality-inner">
             <div class="control-group">
-              <div class="control-head"><label for="consc">Conscientiousness</label><output id="out-consc">0.0</output></div>
+              <div class="control-head"><span class="label-info"><label for="consc">Conscientiousness</label><button type="button" class="info-btn" aria-label="About Conscientiousness" data-info="Organized, disciplined, reliable, and goal-oriented (+Z = more structured &amp; thorough; 0 = cohort average).">i</button></span><output id="out-consc">0.0</output></div>
               <input id="consc" type="range" min="-3" max="3" step="0.1" value="0.0" />
             </div>
             <div class="control-group">
-              <div class="control-head"><label for="agree">Agreeableness</label><output id="out-agree">0.0</output></div>
+              <div class="control-head"><span class="label-info"><label for="agree">Agreeableness</label><button type="button" class="info-btn" aria-label="About Agreeableness" data-info="Cooperative, empathetic, and collaborative in team settings (+Z = more team-oriented; 0 = cohort average).">i</button></span><output id="out-agree">0.0</output></div>
               <input id="agree" type="range" min="-3" max="3" step="0.1" value="0.0" />
             </div>
             <div class="control-group">
-              <div class="control-head"><label for="extra">Extraversion</label><output id="out-extra">0.0</output></div>
+              <div class="control-head"><span class="label-info"><label for="extra">Extraversion</label><button type="button" class="info-btn" aria-label="About Extraversion" data-info="Outgoing, assertive, and energized by social &amp; client interaction (+Z = more outgoing; 0 = cohort average).">i</button></span><output id="out-extra">0.0</output></div>
               <input id="extra" type="range" min="-3" max="3" step="0.1" value="0.0" />
             </div>
             <div class="control-group">
-              <div class="control-head"><label for="neuro">Neuroticism</label><output id="out-neuro">0.0</output></div>
+              <div class="control-head"><span class="label-info"><label for="neuro">Neuroticism</label><button type="button" class="info-btn" aria-label="About Neuroticism" data-info="Stress sensitivity vs. emotional stability under pressure (+Z = higher stress sensitivity, -Z = calmer; 0 = average).">i</button></span><output id="out-neuro">0.0</output></div>
               <input id="neuro" type="range" min="-3" max="3" step="0.1" value="0.0" />
             </div>
             <div class="control-group">
-              <div class="control-head"><label for="openn">Openness</label><output id="out-openn">0.0</output></div>
+              <div class="control-head"><span class="label-info"><label for="openn">Openness</label><button type="button" class="info-btn" aria-label="About Openness" data-info="Intellectual curiosity, creativity, and adaptability to new ideas &amp; tools (+Z = more curious; 0 = cohort average).">i</button></span><output id="out-openn">0.0</output></div>
               <input id="openn" type="range" min="-3" max="3" step="0.1" value="0.0" />
             </div>
           </div>

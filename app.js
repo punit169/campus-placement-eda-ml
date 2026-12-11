@@ -155,8 +155,22 @@ function showTooltip(evt, text) {
   const tt = document.getElementById("tooltip");
   tt.textContent = text;
   tt.hidden = false;
-  tt.style.left = `${evt.clientX + 12}px`;
-  tt.style.top = `${evt.clientY - 28}px`;
+  const maxX = window.innerWidth - 285;
+  const x = evt.clientX ? Math.min(evt.clientX + 12, maxX) : 20;
+  const y = evt.clientY ? Math.max(12, evt.clientY - 34) : 20;
+  tt.style.left = `${x}px`;
+  tt.style.top = `${y}px`;
+}
+function showTooltipForElement(el, text) {
+  const rect = el.getBoundingClientRect();
+  const tt = document.getElementById("tooltip");
+  tt.textContent = text;
+  tt.hidden = false;
+  const maxX = window.innerWidth - 285;
+  const x = Math.min(rect.right + 8, maxX);
+  const y = Math.max(12, Math.min(rect.top - 6, window.innerHeight - tt.offsetHeight - 12));
+  tt.style.left = `${x}px`;
+  tt.style.top = `${y}px`;
 }
 function hideTooltip() {
   document.getElementById("tooltip").hidden = true;
@@ -439,6 +453,19 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
 });
 
 Object.values(els).forEach((el) => el.addEventListener("input", updateAll));
+
+document.querySelectorAll(".info-btn").forEach((btn) => {
+  const msg = btn.dataset.info;
+  btn.addEventListener("mouseenter", () => showTooltipForElement(btn, msg));
+  btn.addEventListener("focus", () => showTooltipForElement(btn, msg));
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    showTooltipForElement(btn, msg);
+  });
+  btn.addEventListener("mouseleave", hideTooltip);
+  btn.addEventListener("blur", hideTooltip);
+});
+document.addEventListener("click", hideTooltip);
 
 if (window.PLACEMENT_DATA) {
   DATA = window.PLACEMENT_DATA;
