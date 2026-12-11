@@ -293,15 +293,33 @@ function renderDrivers(contribs) {
     Quant: "AMCAT Quant",
     ComputerProgramming: "Computer Programming",
     CollegeTier: "College Tier",
+    CollegeCityTier: "College City Tier",
     "10percentage": "10th Percentage",
     "12percentage": "12th Percentage",
     collegeGPA: "College GPA",
     English: "AMCAT English",
     Logical: "AMCAT Logical",
+    Domain: "Domain Score",
+    ComputerScience: "CS Domain Module",
+    ElectronicsAndSemicon: "ECE Domain Module",
+    MechanicalEngg: "Mechanical Module",
+    ElectricalEngg: "Electrical Module",
+    TelecomEngg: "Telecom Module",
+    CivilEngg: "Civil Module",
+    attempted_Domain: "Domain Test Attempted",
+    attempted_ComputerProgramming: "Coding Test Attempted",
+    Gender_m: "Gender",
+    "Degree_Postgrad (M.Tech/MCA/MSc)": "Postgrad Degree",
     Spec_ECE_Telecom: "ECE / Telecom Branch",
     Spec_Mechanical: "Mechanical Branch",
-    Domain: "Domain Score",
-    Gender_m: "Gender",
+    Spec_Electrical: "Electrical Branch",
+    Spec_Civil: "Civil Branch",
+    Spec_Other: "Other Specialization",
+    conscientiousness: "Conscientiousness",
+    agreeableness: "Agreeableness",
+    extraversion: "Extraversion",
+    nueroticism: "Neuroticism",
+    openess_to_experience: "Openness",
   };
   const top = contribs
     .filter((d) => Math.abs(d.val) >= 0.015)
@@ -319,9 +337,10 @@ function renderDrivers(contribs) {
     const pos = d.val >= 0;
     const color = pos ? "#059669" : "#dc2626";
     const sign = pos ? "+" : "";
+    const label = labels[d.col] || d.col;
     return `
       <div class="driver-row">
-        <span>${labels[d.col] || d.col}</span>
+        <span class="driver-name" title="${label}">${label}</span>
         <div class="driver-bar-track"><div class="driver-bar-fill" style="width:${pct}%;background:${color}"></div></div>
         <span class="driver-val" style="color:${color}">${sign}${d.val.toFixed(3)}</span>
       </div>`;
