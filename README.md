@@ -5,6 +5,7 @@
 [![Scikit-Learn](https://img.shields.io/badge/Library-Scikit--Learn-orange.svg)](https://scikit-learn.org/)
 [![Dataset](https://img.shields.io/badge/Dataset-AMEO_2015_(AMCAT)-brightgreen.svg)](https://www.kaggle.com/datasets/manishkc06/engineering-graduate-salary-prediction)
 [![Syllabus](https://img.shields.io/badge/Curriculum-IT462_Syllabus_100%25_Covered-purple.svg)](#-it462-syllabus-coverage-matrix)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-1d5b9b.svg)](https://punit169.github.io/campus-placement-eda-ml/)
 
 ---
 
@@ -106,6 +107,9 @@ print(f"Loaded: {df.shape[0]:,} rows x {df.shape[1]} columns")
 3. **Punit** opens `notebooks/03_punit_model_building.ipynb`, ingests `ameo_encoded.csv`, conducts Sampling Analysis, Time Series Cohort Trends, Classical Tukey EDA, Inferential Hypothesis Testing, PCA, K-Means Archetypes, Plotly dashboards, Supervised ML benchmarking, and Explainable AI.
 
 ### 4. Launch Interactive Placement Explorer
+
+* **Live Browser Demo (GitHub Pages, `gh-pages` branch):** **[https://punit169.github.io/campus-placement-eda-ml/](https://punit169.github.io/campus-placement-eda-ml/)**
+* **Local Streamlit App:**
 ```bash
 streamlit run app.py
 ```
