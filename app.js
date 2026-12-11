@@ -438,8 +438,12 @@ function updateAll() {
   const isHigh = prob >= 0.45;
   tierEl.textContent = isHigh ? "High Tier (Q3)" : "Standard";
   tierEl.classList.toggle("high-tier", isHigh);
+  const CPI_2026_FACTOR = 1.65;
+  const med2026 = Math.round(peers.med * CPI_2026_FACTOR);
   document.getElementById("kpi-med").textContent = `INR ${Math.round(peers.med).toLocaleString("en-IN")}`;
+  document.getElementById("kpi-med-2026").textContent = `2026 CPI (~1.65x): INR ${med2026.toLocaleString("en-IN")}`;
   document.getElementById("kpi-iqr").textContent = `${(peers.p25 / 1e5).toFixed(1)}L – ${(peers.p75 / 1e5).toFixed(1)}L`;
+  document.getElementById("kpi-iqr-2026").textContent = `2026 CPI (~1.65x): ${((peers.p25 * CPI_2026_FACTOR) / 1e5).toFixed(1)}L – ${((peers.p75 * CPI_2026_FACTOR) / 1e5).toFixed(1)}L`;
 
   renderHistogram(peers.med, DATA.model.q75);
   renderRadar();

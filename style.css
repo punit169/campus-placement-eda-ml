@@ -229,6 +229,18 @@ select {
 .kpi-val.accent-blue { color: var(--blue); }
 .kpi-val.high-tier { color: var(--green); }
 .kpi-sub { font-size: 0.74rem; color: var(--muted); }
+.kpi-cpi {
+  display: inline-block;
+  margin-top: 0.12rem;
+  padding: 0.18rem 0.45rem;
+  border-radius: 5px;
+  background: var(--ice);
+  color: var(--blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  width: fit-content;
+}
 
 .charts-grid {
   display: grid;
